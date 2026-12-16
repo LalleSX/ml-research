@@ -18,7 +18,7 @@ Use another model with `LAB_MODEL=org/name` (any HF causal LM with a Llama/Qwen-
 |---|---|
 | Terminal chat with knobs (`/temp`, `/system`, `/show`, …) | `uv run lab-chat` |
 | Notebook playground | `uv run jupyter lab notebooks/quickstart.ipynb` |
-| Scripted experiments | `uv run experiments/temperature_sweep.py`, `uv run experiments/steering.py` |
+| Scripted experiments | `uv run experiments/temperature_sweep.py`, `uv run experiments/steering.py`, `uv run experiments/stipulated_pain.py`, `uv run experiments/bunker.py` |
 
 ## The `lab` API
 
