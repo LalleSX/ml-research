@@ -11,7 +11,9 @@ from transformers import AutoModelForCausalLM, AutoTokenizer
 
 DEFAULT_MODEL = os.environ.get("LAB_MODEL", "Qwen/Qwen2.5-7B-Instruct")
 
-_cache: dict[str, "LM"] = {}
+# setdefault so an IPython %autoreload of this module keeps the loaded model instead of
+# orphaning it (a second load() would then put another 15 GB copy on the GPU).
+_cache: dict[str, "LM"] = globals().setdefault("_cache", {})
 
 # Sampling fields the model's generation_config may set behind your back (Qwen ships top_k=20,
 # repetition_penalty=1.05). load() neutralises them so only the knobs you pass are in effect.
