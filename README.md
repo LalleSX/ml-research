@@ -17,8 +17,29 @@ Use another model with `LAB_MODEL=org/name` (any HF causal LM with a Llama/Qwen-
 | What | How |
 |---|---|
 | Terminal chat with knobs (`/temp`, `/system`, `/show`, …) | `uv run lab-chat` |
-| Notebook playground | `uv run jupyter lab notebooks/quickstart.ipynb` |
-| Scripted experiments | `uv run experiments/temperature_sweep.py`, `uv run experiments/steering.py`, `uv run experiments/stipulated_pain.py`, `uv run experiments/bunker.py` |
+| Notebook playground | `./jupyter.sh open`, then `notebooks/quickstart.ipynb` |
+| Scripted experiments | `uv run experiments/temperature_sweep.py`, `uv run experiments/steering.py` |
+| Lab-style eval suite (benchmarks, sycophancy, over-refusal, probes, long context, throughput…) | [experiments/README.md](experiments/README.md), `experiments/run_suite.sh` |
+
+## Jupyter
+
+`./jupyter.sh` starts JupyterLab detached on `127.0.0.1:8888` (or reuses the one already running)
+and prints its URL; `./jupyter.sh open` also opens the browser, `stop` shuts it down and frees the
+model's VRAM, `log` follows `$XDG_STATE_HOME/ml-research/jupyter.log`. Or run it in the
+foreground: `uv run jupyter lab`.
+
+Use the **ml-research (Qwen lab)** kernel (registered in `~/.local/share/jupyter/kernels/`, so
+VS Code or any other Jupyter frontend can pick it too). It has `%autoreload 2` on: edits to
+`lab/*.py` apply to the running kernel on the next cell, without reloading the model. Re-register
+after recreating `.venv`:
+
+```sh
+uv run python -m ipykernel install --user --name ml-research --display-name "ml-research (Qwen lab)"
+# then re-add the two --InteractiveShellApp autoreload args to the kernel.json argv
+```
+
+One kernel holds the model (~15 GB). A second notebook with its own kernel loads a second copy and
+won't fit next to the first: shut down kernels you're done with (Running Terminals and Kernels tab).
 
 ## The `lab` API
 
@@ -53,8 +74,8 @@ Need attention weights? `load(attn="eager")` and pass `output_attentions=True` t
 ## Layout
 
 ```
-lab/            library (model loading, generation, probes, steering, run logging)
-experiments/    runnable experiment scripts, each logs to runs/
+lab/            library (model loading, generation, probes, steering, eval helpers, run logging)
+experiments/    runnable experiment scripts, each logs to runs/ (datasets in experiments/data/)
 notebooks/      interactive exploration
 runs/           experiment outputs (git-ignored)
 ```

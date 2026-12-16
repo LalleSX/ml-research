@@ -5,6 +5,11 @@
     chat(lm, "Why is the sky blue?")
 """
 
+import os
+
+# Keep Triton's current default explicitly; silences its "TRITON_DEFAULT_FP_FUSION is unset" warning.
+os.environ.setdefault("TRITON_DEFAULT_FP_FUSION", "1")
+
 from lab.generate import build_prompt, chat, complete, sample_n
 from lab.model import LM, load, unload
 from lab.probe import logit_lens, next_token_dist, score
