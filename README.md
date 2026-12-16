@@ -20,6 +20,8 @@ Use another model with `LAB_MODEL=org/name` (any HF causal LM with a Llama/Qwen-
 | Notebook playground | `./jupyter.sh open`, then `notebooks/quickstart.ipynb` |
 | Scripted experiments | `uv run experiments/temperature_sweep.py`, `uv run experiments/steering.py` |
 | Lab-style eval suite (benchmarks, sycophancy, over-refusal, probes, long context, throughput…) | [experiments/README.md](experiments/README.md), `experiments/run_suite.sh` |
+| Everything with one model load, e.g. to compare models | `uv run experiments/run_all.py` |
+| Bigger models on a Google Colab GPU | [colab/README.md](colab/README.md), `colab/run.sh` |
 
 ## Jupyter
 
@@ -77,5 +79,6 @@ Need attention weights? `load(attn="eager")` and pass `output_attentions=True` t
 lab/            library (model loading, generation, probes, steering, eval helpers, run logging)
 experiments/    runnable experiment scripts, each logs to runs/ (datasets in experiments/data/)
 notebooks/      interactive exploration
+colab/          run the experiments on a rented Colab GPU
 runs/           experiment outputs (git-ignored)
 ```

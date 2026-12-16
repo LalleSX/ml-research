@@ -10,6 +10,7 @@ uv run experiments/<name>.py --dry-run     # show the items / prompts, exit befo
 uv run experiments/<name>.py --limit 12    # small slice, to check the pipeline
 uv run experiments/<name>.py               # full run
 experiments/run_suite.sh [--quick|--dry-run]   # all of them, in order
+uv run experiments/run_all.py [--quick]        # these plus pain, bunker, steering and temperature, loading the model once
 ```
 
 Every script takes `--limit`, `--batch-size` (default 8), `--seed` and `--dry-run`. The model takes
@@ -69,4 +70,5 @@ second copy won't fit.
 | truth_probe | 480 forward passes + 29 × 3 probe fits on CPU | ~1–2 min |
 | throughput | 11 configs × 3 repeats | ~3–5 min |
 
-These are estimates, not measurements: none of the scripts has been run on the GPU yet.
+These are estimates, not measurements: the scripts have only been run on the GPU with
+Qwen2.5-0.5B and `--quick` so far.
